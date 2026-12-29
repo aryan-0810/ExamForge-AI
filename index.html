@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamForge AI — Online Examination System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23106A5B'/%3E%3Cpath d='M16 6 6 12l10 6 10-6-10-6Z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 18l10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="AI-powered online examination platform powered by Agentic AI for automated exam generation, student analytics, scheduling, study materials, and personalized coaching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <!-- Left Editorial Artwork Panel -->
+    <section class="auth-editorial" aria-label="ExamForge AI Overview">
+      <img src="assets/auth-hero.jpg" alt="Sunlit academic desk with open book and glass prism" class="auth-editorial-img" />
+
+      <div class="auth-editorial-top">
+        <div class="brand-mark">
+          <span class="brand-mark-icon" data-icon="logo"></span>
+          <span>ExamForge AI</span>
+        </div>
+      </div>
+
+      <div class="auth-editorial-bottom">
+        <h2 class="editorial-headline">Thoughtful exams, authored by collaborating AI agents.</h2>
+        <p class="editorial-sub">
+          Faculty plan, generate, and validate assessments directly from uploaded lecture notes.
+          Students take calm, timed exams and receive personalized coaching on how to improve.
+        </p>
+
+        <div class="editorial-highlights">
+          <div class="editorial-stat">
+            <strong>4-Agent Pipeline</strong>
+            <span>Planner, RAG retriever, writer &amp; critic</span>
+          </div>
+          <div class="editorial-stat">
+            <strong>Material Grounding</strong>
+            <span>Upload PDF, TXT &amp; Markdown notes</span>
+          </div>
+          <div class="editorial-stat">
+            <strong>AI Study Coach</strong>
+            <span>Friendly feedback tied to missed topics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sign In / Sign Up Panel -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <div class="brand-mark dark">
+            <span class="brand-mark-icon" data-icon="logo"></span>
+            <span>ExamForge AI</span>
+          </div>
+        </div>
+
+        <div class="auth-heading">
+          <h1 id="auth-title">Welcome back</h1>
+          <p id="auth-subtitle">Sign in to your faculty workspace to continue.</p>
+        </div>
+
+        <!-- Sign In / Sign Up Switch -->
+        <div class="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-mode-tab active" data-mode="signin" id="tab-signin" role="tab">Sign In</button>
+          <button type="button" class="auth-mode-tab" data-mode="signup" id="tab-signup" role="tab">Sign Up</button>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="role-selector" role="group" aria-label="Account role">
+          <button type="button" class="role-option selected" data-role="faculty" id="role-faculty">
+            <span class="role-option-icon" data-icon="briefcase"></span>
+            <span class="role-option-text">
+              <strong>Faculty</strong>
+              <span>Generate &amp; grade</span>
+            </span>
+          </button>
+          <button type="button" class="role-option" data-role="student" id="role-student">
+            <span class="role-option-icon" data-icon="graduation"></span>
+            <span class="role-option-text">
+              <strong>Student</strong>
+              <span>Take exams &amp; learn</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="auth-form" class="auth-form" novalidate>
+          <div id="auth-alert" class="auth-alert hidden" role="alert"></div>
+
+          <div id="signup-fields" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-group">
+              <label for="auth-name" class="form-label">Full Name</label>
+              <input type="text" id="auth-name" class="form-control" placeholder="e.g. Dr. Kavita Rao or Aarav Sharma" autocomplete="name" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="auth-dept" class="form-label" id="dept-label">Department</label>
+                <input type="text" id="auth-dept" class="form-control" placeholder="e.g. Computer Science & AI" />
+              </div>
+              <div class="form-group hidden" id="rollno-group">
+                <label for="auth-rollno" class="form-label">Roll No. <span class="form-hint">Optional</span></label>
+                <input type="text" id="auth-rollno" class="form-control" placeholder="e.g. CS21-045" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="auth-email" class="form-label">Email Address</label>
+            <input type="email" id="auth-email" class="form-control" placeholder="you@university.edu" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-password" class="form-label">Password</label>
+            <input type="password" id="auth-password" class="form-control" placeholder="Enter password" autocomplete="current-password" required />
+          </div>
+
+          <button type="submit" id="auth-submit" class="btn btn-primary btn-lg btn-block">
+            Sign In as Faculty
+          </button>
+        </form>
+
+        <div class="auth-divider">Or explore instantly with demo accounts</div>
+
+        <div class="demo-login-grid">
+          <button type="button" class="demo-btn" id="demo-faculty-btn">
+            <strong><span data-icon="briefcase" style="width:14px;height:14px;display:inline-flex;"></span> Faculty Demo</strong>
+            <span>faculty@examforge.ai</span>
+          </button>
+          <button type="button" class="demo-btn" id="demo-student-btn">
+            <strong><span data-icon="graduation" style="width:14px;height:14px;display:inline-flex;"></span> Student Demo</strong>
+            <span>student@examforge.ai</span>
+          </button>
+        </div>
+
+        <p class="auth-foot-note" id="storage-status">
+          <span class="status-dot local"></span> Initializing workspace…
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

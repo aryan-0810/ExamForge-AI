@@ -1,0 +1,3 @@
+# Optional dependency for automatic PDF text extraction inside backend/server.py
+# The entire project runs smoothly without installing anything!
+pypdf>=4.0.0

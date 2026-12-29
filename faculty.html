@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Dashboard — ExamForge AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23106A5B'/%3E%3Cpath d='M16 6 6 12l10 6 10-6-10-6Z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 18l10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Faculty workspace to generate exams with Agentic AI, track student performance, schedule exams, and upload study materials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Faculty Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Faculty Navigation">
+      <div class="sidebar-brand">
+        <a href="faculty.html" class="brand-mark">
+          <span class="brand-mark-icon" data-icon="logo"></span>
+          <span>ExamForge</span>
+        </a>
+        <span class="sidebar-role-tag">Faculty</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-label">Teaching Studio</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item active" data-view="generator" id="nav-generator">
+              <span class="nav-item-main"><span data-icon="sparkles"></span> AI Exam Generator</span>
+            </button>
+            <button type="button" class="nav-item" data-view="performance" id="nav-performance">
+              <span class="nav-item-main"><span data-icon="chart"></span> Students Performance</span>
+              <span class="nav-count" id="count-attempts">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="schedule" id="nav-schedule">
+              <span class="nav-item-main"><span data-icon="calendar"></span> Schedule Exams</span>
+              <span class="nav-count" id="count-exams">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="materials" id="nav-materials">
+              <span class="nav-item-main"><span data-icon="folder"></span> Upload Study Materials</span>
+              <span class="nav-count" id="count-materials">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Configuration</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" id="btn-open-ai-settings">
+              <span class="nav-item-main"><span data-icon="settings"></span> LLM Model Settings</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="faculty-avatar">PN</div>
+          <div class="user-meta">
+            <strong id="faculty-name">Faculty</strong>
+            <span id="faculty-dept">Department</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-signout" id="btn-signout">
+          <span data-icon="logout"></span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-title">
+            <h1 id="topbar-title">AI Exam Generator</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="engine-indicator" id="engine-badge" title="Configure LLM provider">
+            <span class="status-dot local" id="engine-dot"></span>
+            <span id="engine-label">Built-in Agentic AI</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-demo" title="Restore sample data">
+            Reset Demo
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- ===================== VIEW 1: AI EXAM GENERATOR ===================== -->
+        <section class="view-panel active" id="view-generator">
+          <div class="page-intro">
+            <div>
+              <h2>Generate exams with Agentic AI</h2>
+              <p>Describe the assessment you want. Four collaborating agents plan the blueprint, retrieve your uploaded study notes, draft MCQs via LLM, and audit every answer key.</p>
+            </div>
+          </div>
+
+          <div class="generator-layout">
+            <!-- Prompt & Parameters Card -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Exam Prompt</h3>
+                  <p>Natural language prompt for the agent pipeline</p>
+                </div>
+              </div>
+              <form id="generate-form" class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+                <div class="form-group">
+                  <label for="ai-prompt" class="form-label">What exam should we generate?</label>
+                  <textarea id="ai-prompt" class="form-control" rows="4" placeholder="Example: Generate 10 MCQs for the topic Machine Learning covering overfitting, regularization, and evaluation metrics.">Generate 10 MCQs for the topic Machine Learning</textarea>
+                  <div class="prompt-presets">
+                    <button type="button" class="preset-chip" data-preset="Generate 10 MCQs for the topic Machine Learning">10 ML MCQs</button>
+                    <button type="button" class="preset-chip" data-preset="Generate 5 MCQs on Deep Learning and Transformers">Deep Learning</button>
+                    <button type="button" class="preset-chip" data-preset="Generate 5 MCQs on Python programming basics">Python</button>
+                    <button type="button" class="preset-chip" data-preset="Generate 5 MCQs on Data Structures & Algorithms">DSA</button>
+                    <button type="button" class="preset-chip" data-preset="Generate 5 MCQs on DBMS Normalization & SQL">DBMS / SQL</button>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="ai-count" class="form-label">Question Count</label>
+                    <input type="number" id="ai-count" class="form-control" min="2" max="20" value="10" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ai-difficulty" class="form-label">Difficulty</label>
+                    <select id="ai-difficulty" class="form-control">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate" selected>Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="ai-duration" class="form-label">Duration (mins)</label>
+                    <input type="number" id="ai-duration" class="form-control" min="5" max="180" value="15" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ai-passing" class="form-label">Passing Score (%)</label>
+                    <input type="number" id="ai-passing" class="form-control" min="30" max="100" value="60" />
+                  </div>
+                </div>
+
+                <label style="display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:8px;background:var(--bg-canvas);border:1px solid var(--border-subtle);cursor:pointer;">
+                  <input type="checkbox" id="ai-use-materials" checked style="margin-top:3px;accent-color:var(--primary);width:16px;height:16px;" />
+                  <span style="font-size:0.84rem;color:var(--text-primary);line-height:1.4;">
+                    <strong>Ground in Uploaded Study Materials</strong>
+                    <span style="display:block;font-size:0.77rem;color:var(--text-muted);" id="rag-material-hint">RAG agent will index your uploaded PDF, TXT &amp; MD notes.</span>
+                  </span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-generate-exam">
+                  <span data-icon="sparkles"></span> Run Agentic AI Pipeline
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Pipeline Trace + Generated Exam Preview -->
+            <div>
+              <div class="card agent-trace-card">
+                <div class="card-header">
+                  <div>
+                    <h3>Agentic AI Workflow</h3>
+                    <p id="pipeline-status-text">Ready — click Run Agentic AI Pipeline to start</p>
+                  </div>
+                  <span class="badge badge-neutral" id="quality-badge">Idle</span>
+                </div>
+                <div class="card-body">
+                  <div class="agent-steps" id="agent-steps">
+                    <div class="agent-step" data-step="0">
+                      <div class="agent-step-head"><span>Agent 01</span><span class="step-state">Ready</span></div>
+                      <div class="agent-step-title">Planner</div>
+                      <div class="agent-step-note">Extracts topic &amp; Bloom mix</div>
+                    </div>
+                    <div class="agent-step" data-step="1">
+                      <div class="agent-step-head"><span>Agent 02</span><span class="step-state">Ready</span></div>
+                      <div class="agent-step-title">RAG Retriever</div>
+                      <div class="agent-step-note">Searches study materials</div>
+                    </div>
+                    <div class="agent-step" data-step="2">
+                      <div class="agent-step-head"><span>Agent 03</span><span class="step-state">Ready</span></div>
+                      <div class="agent-step-title">LLM Writer</div>
+                      <div class="agent-step-note">Drafts MCQs &amp; rationales</div>
+                    </div>
+                    <div class="agent-step" data-step="3">
+                      <div class="agent-step-head"><span>Agent 04</span><span class="step-state">Ready</span></div>
+                      <div class="agent-step-title">Critic Validator</div>
+                      <div class="agent-step-note">Verifies keys &amp; balance</div>
+                    </div>
+                  </div>
+                  <div class="agent-log-box hidden" id="agent-log-box"></div>
+                </div>
+              </div>
+
+              <!-- Generated Draft Output -->
+              <div id="generated-output">
+                <div class="card">
+                  <div class="empty-state">
+                    <div class="empty-state-icon" data-icon="sparkles"></div>
+                    <h3>No draft generated yet</h3>
+                    <p>Enter a prompt on the left (like "Generate 10 MCQs for the topic Machine Learning") and watch the four agents build a complete exam you can edit and publish directly to students.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 2: STUDENTS PERFORMANCE ===================== -->
+        <section class="view-panel" id="view-performance">
+          <div class="page-intro">
+            <div>
+              <h2>Students Performance</h2>
+              <p>Track cohort accuracy, identify challenging topics, and review every student submission in real time.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-export-csv">
+              <span data-icon="download"></span> Export CSV Report
+            </button>
+          </div>
+
+          <div class="kpi-grid" id="perf-kpis"></div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Average Score by Exam</h3>
+                  <p>Mean percentage across submitted attempts</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="bar-chart" id="chart-exam-avg"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Score Distribution</h3>
+                  <p>Spread of student grades across brackets</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="dist-chart" id="chart-score-dist"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Student Attempt Log</h3>
+                <p>Click any row to view missed questions and weak subtopics</p>
+              </div>
+              <div class="toolbar-group">
+                <div class="search-input-wrap">
+                  <span data-icon="search"></span>
+                  <input type="search" id="perf-search" class="form-control" placeholder="Search student or exam…" />
+                </div>
+                <select id="perf-filter-exam" class="form-control" style="width:auto;min-width:190px;">
+                  <option value="all">All Exams</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Exam</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Time Taken</th>
+                    <th>Focus Areas</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody id="perf-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 3: SCHEDULE EXAMS ===================== -->
+        <section class="view-panel" id="view-schedule">
+          <div class="page-intro">
+            <div>
+              <h2>Schedule Exams</h2>
+              <p>Control exam availability windows, durations, passing thresholds, and publishing visibility for students.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-new-manual-exam">
+              <span data-icon="sparkles"></span> Generate New Exam
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-secondary btn-sm filter-status active" data-status="all">All</button>
+              <button type="button" class="btn btn-ghost btn-sm filter-status" data-status="published">Live / Published</button>
+              <button type="button" class="btn btn-ghost btn-sm filter-status" data-status="scheduled">Scheduled</button>
+              <button type="button" class="btn btn-ghost btn-sm filter-status" data-status="draft">Drafts</button>
+            </div>
+            <div class="search-input-wrap">
+              <span data-icon="search"></span>
+              <input type="search" id="schedule-search" class="form-control" placeholder="Filter exams…" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Exam Title</th>
+                    <th>Questions</th>
+                    <th>Duration</th>
+                    <th>Schedule Window</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 4: UPLOAD STUDY MATERIALS ===================== -->
+        <section class="view-panel" id="view-materials">
+          <div class="page-intro">
+            <div>
+              <h2>Upload Study Materials</h2>
+              <p>Add PDF, TXT, Markdown, or CSV lecture notes. Students can read them, and the RAG AI agent uses them to craft grounded exam questions.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:22px;">
+            <div class="card-body">
+              <div class="form-grid-2" style="margin-bottom:16px;">
+                <div class="form-group">
+                  <label for="mat-topic" class="form-label">Subject / Topic Tag</label>
+                  <input type="text" id="mat-topic" class="form-control" placeholder="e.g. Machine Learning, DBMS, Python" />
+                </div>
+                <div class="form-group">
+                  <label for="mat-custom-title" class="form-label">Display Title <span class="form-hint">Optional</span></label>
+                  <input type="text" id="mat-custom-title" class="form-control" placeholder="Leave blank to use filename" />
+                </div>
+              </div>
+
+              <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Upload study material">
+                <input type="file" id="material-file-input" accept=".pdf,.txt,.md,.csv,.doc,.docx,.json" multiple class="hidden" />
+                <div class="upload-zone-icon" data-icon="upload"></div>
+                <h3>Drop PDF, TXT, or Markdown files here</h3>
+                <p>Or click to browse from your computer · Extracted text powers RAG exam generation</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="materials-grid" id="materials-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/agentic-ai.js"></script>
+  <script src="js/faculty.js"></script>
+</body>
+</html>

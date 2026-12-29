@@ -1,0 +1,841 @@
+{
+  "users": [
+    {
+      "id": "u-fac-1",
+      "name": "Dr. Priya Nair",
+      "email": "faculty@examforge.ai",
+      "passwordHash": "ef_ab68826c",
+      "role": "faculty",
+      "department": "Computer Science & AI",
+      "createdAt": "2026-11-29T13:27:12.419Z"
+    },
+    {
+      "id": "u-stu-1",
+      "name": "Aarav Sharma",
+      "email": "student@examforge.ai",
+      "passwordHash": "ef_bd35b5d5",
+      "role": "student",
+      "department": "B.Tech CSE \u00b7 Sem 6",
+      "rollNo": "CS21-014",
+      "createdAt": "2026-12-04T13:27:12.419Z"
+    },
+    {
+      "id": "u-stu-2",
+      "name": "Meera Patel",
+      "email": "meera@examforge.ai",
+      "passwordHash": "ef_bd35b5d5",
+      "role": "student",
+      "department": "B.Tech CSE \u00b7 Sem 6",
+      "rollNo": "CS21-027",
+      "createdAt": "2026-12-05T13:27:12.419Z"
+    },
+    {
+      "id": "u-stu-3",
+      "name": "Rohan Verma",
+      "email": "rohan@examforge.ai",
+      "passwordHash": "ef_bd35b5d5",
+      "role": "student",
+      "department": "B.Tech AI & DS \u00b7 Sem 6",
+      "rollNo": "AI21-009",
+      "createdAt": "2026-12-07T13:27:12.419Z"
+    },
+    {
+      "id": "u-stu-4",
+      "name": "Ananya Iyer",
+      "email": "ananya@examforge.ai",
+      "passwordHash": "ef_bd35b5d5",
+      "role": "student",
+      "department": "B.Tech CSE \u00b7 Sem 6",
+      "rollNo": "CS21-033",
+      "createdAt": "2026-12-09T13:27:12.419Z"
+    }
+  ],
+  "exams": [
+    {
+      "id": "ex-my8qql42-zeg86",
+      "title": "Machine Learning Assessment",
+      "topic": "Machine Learning",
+      "description": "AI-generated intermediate assessment covering Machine Learning, grounded in 3 faculty study material(s).",
+      "difficulty": "Intermediate",
+      "durationMinutes": 15,
+      "passingScore": 60,
+      "questions": [
+        {
+          "id": "gen-q-my8qqkt4-1",
+          "question": "Which phenomenon occurs when a model captures training noise and fails to generalize well to unseen test data?",
+          "options": [
+            "Underfitting",
+            "Overfitting",
+            "Normalization",
+            "Batching"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Bias-Variance",
+          "explanation": "Overfitting reflects excessive variance where the model memorizes noise instead of learning underlying signal."
+        },
+        {
+          "id": "gen-q-my8qqkt4-2",
+          "question": "What is the main advantage of L1 (Lasso) regularization compared to L2 (Ridge) regularization?",
+          "options": [
+            "It always increases model variance",
+            "It can shrink less useful feature weights to exactly zero, enabling feature selection",
+            "It works exclusively on image datasets",
+            "It eliminates the need for a loss function"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Regularization",
+          "explanation": "L1 uses an absolute-value penalty that yields sparse solutions by setting irrelevant coefficients to zero."
+        },
+        {
+          "id": "gen-q-my8qqkt4-3",
+          "question": "In a fraud detection dataset where only 0.4% of transactions are fraudulent, which metric is LEAST reliable on its own?",
+          "options": [
+            "Precision-Recall AUC",
+            "Recall",
+            "F1-Score",
+            "Overall Accuracy"
+          ],
+          "correctIndex": 3,
+          "difficulty": "Medium",
+          "subtopic": "Evaluation Metrics",
+          "explanation": "Predicting \"non-fraud\" for every transaction gives 99.6% accuracy while missing every actual fraud case."
+        },
+        {
+          "id": "gen-q-my8qqkt4-4",
+          "question": "Why do practitioners use k-fold cross-validation instead of a single train/validation split?",
+          "options": [
+            "To reduce variance in the performance estimate by validating across every fold",
+            "To remove all outliers automatically",
+            "To skip hyperparameter tuning entirely",
+            "To guarantee linear separability"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Easy",
+          "subtopic": "Validation",
+          "explanation": "Evaluating across k rotated folds prevents lucky or unlucky splits from skewing model selection."
+        },
+        {
+          "id": "gen-q-my8qqkt4-5",
+          "question": "Which ensemble algorithm trains trees in parallel on bootstrap samples with random feature subsets to reduce variance?",
+          "options": [
+            "Random Forest",
+            "k-Means",
+            "Logistic Regression",
+            "DBSCAN"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Easy",
+          "subtopic": "Ensemble Methods",
+          "explanation": "Random Forest combines bagging and feature randomness so individual tree errors average out."
+        },
+        {
+          "id": "gen-q-my8qqkt4-6",
+          "question": "During gradient descent, what is the typical consequence of choosing an overly large learning rate?",
+          "options": [
+            "Instant convergence to the exact global optimum",
+            "Overshooting the minimum, leading to oscillation or divergence",
+            "Reduction of training set size by half",
+            "Conversion into an unsupervised algorithm"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Optimization",
+          "explanation": "A step size that is too wide jumps across the loss valley repeatedly rather than settling at the minimum."
+        },
+        {
+          "id": "gen-q-my8qqkt4-7",
+          "question": "What is the core objective of Principal Component Analysis (PCA)?",
+          "options": [
+            "Classify labeled points using soft margins",
+            "Reduce dimensionality by projecting data onto orthogonal axes of maximum variance",
+            "Group unlabeled points into spherical clusters",
+            "Predict continuous time-series trends via autoregression"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Dimensionality Reduction",
+          "explanation": "PCA preserves as much variance as possible using fewer uncorrelated linear combinations of features."
+        },
+        {
+          "id": "gen-q-my8qqkt4-8",
+          "question": "Which supervised algorithm explicitly seeks a decision boundary that maximizes the geometric margin to the nearest training points?",
+          "options": [
+            "Naive Bayes",
+            "Support Vector Machine (SVM)",
+            "k-Nearest Neighbors",
+            "Apriori"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Classification",
+          "explanation": "SVMs use support vectors to maximize margin width, improving robustness on unseen points."
+        },
+        {
+          "id": "gen-q-my8qqkt4-9",
+          "question": "In boosting algorithms (such as Gradient Boosting or AdaBoost), how are weak learners combined?",
+          "options": [
+            "Independently in parallel using random labels",
+            "Sequentially, where each new learner focuses on correcting errors made by previous learners",
+            "By keeping only the single worst-performing tree",
+            "Through principal component rotation"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Ensemble Methods",
+          "explanation": "Boosting reduces bias by iteratively fitting new weak models to residuals or re-weighted misclassified samples."
+        },
+        {
+          "id": "gen-q-my8qqkt4-10",
+          "question": "Why is feature scaling critical before applying k-Nearest Neighbors (k-NN) or gradient descent with momentum?",
+          "options": [
+            "To prevent high-magnitude features from dominating distance calculations and skewing loss contours",
+            "To automatically generate ground-truth labels",
+            "To make categorical columns numeric without encoding",
+            "To increase dataset dimensionality"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Easy",
+          "subtopic": "Preprocessing",
+          "explanation": "Scaling aligns feature ranges so Euclidean distances and gradients treat features comparably."
+        }
+      ],
+      "sourceMaterials": [
+        "mat-ml-1",
+        "mat-dsa-1",
+        "mat-dbms-1"
+      ],
+      "aiQualityScore": 99,
+      "engineUsed": "Built-in Agentic Engine",
+      "status": "published",
+      "scheduledStart": "2026-12-29T13:26",
+      "scheduledEnd": "2027-01-12T13:27",
+      "createdBy": "u-fac-1",
+      "createdByName": "Dr. Priya Nair",
+      "createdAt": "2026-12-29T13:27:29.378Z"
+    },
+    {
+      "id": "ex-ml-101",
+      "title": "Machine Learning Fundamentals",
+      "topic": "Machine Learning",
+      "description": "Core concepts covering supervised learning, bias-variance tradeoff, regularization, evaluation metrics, and ensemble methods.",
+      "difficulty": "Intermediate",
+      "durationMinutes": 15,
+      "passingScore": 60,
+      "status": "published",
+      "scheduledStart": "2026-12-27T13:27",
+      "scheduledEnd": "2027-01-12T13:27",
+      "createdBy": "u-fac-1",
+      "createdByName": "Dr. Priya Nair",
+      "sourceMaterials": [
+        "mat-ml-1"
+      ],
+      "aiQualityScore": 96,
+      "createdAt": "2026-12-26T13:27:12.419Z",
+      "questions": [
+        {
+          "id": "q-ml-1",
+          "question": "Which phenomenon occurs when a model learns noise and random fluctuations in the training data, leading to poor generalization on unseen data?",
+          "options": [
+            "Underfitting",
+            "Overfitting",
+            "Feature scaling",
+            "Gradient vanishing"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Bias-Variance",
+          "explanation": "Overfitting happens when a model has overly high variance and memorizes training noise instead of learning generalizable patterns."
+        },
+        {
+          "id": "q-ml-2",
+          "question": "In a highly imbalanced binary classification task (such as fraud detection with 0.5% positive cases), which evaluation metric is generally LEAST informative on its own?",
+          "options": [
+            "Precision-Recall AUC",
+            "F1-Score",
+            "Overall Accuracy",
+            "Recall (Sensitivity)"
+          ],
+          "correctIndex": 2,
+          "difficulty": "Medium",
+          "subtopic": "Evaluation Metrics",
+          "explanation": "A trivial model predicting only the majority class achieves 99.5% accuracy while catching zero fraud cases."
+        },
+        {
+          "id": "q-ml-3",
+          "question": "How does L1 (Lasso) regularization differ from L2 (Ridge) regularization in linear regression?",
+          "options": [
+            "L1 adds squared weights and never zeros coefficients",
+            "L1 adds absolute weight penalties and can produce sparse models by driving some coefficients to exactly zero",
+            "L1 is only applicable to unsupervised clustering",
+            "L2 performs automatic feature elimination while L1 does not"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Regularization",
+          "explanation": "The diamond-shaped L1 constraint region intersects axes at corners, naturally encouraging zero-valued weights (feature selection)."
+        },
+        {
+          "id": "q-ml-4",
+          "question": "What is the primary purpose of k-fold cross-validation during model development?",
+          "options": [
+            "To permanently double the size of the test dataset",
+            "To obtain a more reliable estimate of out-of-sample performance and reduce split variance",
+            "To replace the need for feature engineering",
+            "To speed up gradient descent convergence"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Model Validation",
+          "explanation": "Rotating the validation fold across k partitions lets every observation be used for both training and validation, stabilizing performance estimates."
+        },
+        {
+          "id": "q-ml-5",
+          "question": "Which technique builds multiple decision trees independently on bootstrap samples and aggregates their predictions to primarily reduce variance?",
+          "options": [
+            "Random Forest (Bagging)",
+            "AdaBoost",
+            "k-Means Clustering",
+            "Principal Component Analysis"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Medium",
+          "subtopic": "Ensemble Methods",
+          "explanation": "Bagging + random feature subsampling in Random Forests averages uncorrelated trees, sharply reducing variance."
+        },
+        {
+          "id": "q-ml-6",
+          "question": "During gradient descent, what happens if the learning rate is set excessively high?",
+          "options": [
+            "The loss function is guaranteed to converge monotonically",
+            "Updates overshoot the minimum and the loss may oscillate or diverge",
+            "Training becomes identical to k-Nearest Neighbors",
+            "Model bias automatically drops to zero"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Optimization",
+          "explanation": "Large step sizes jump past the valley floor of the loss surface, producing divergence or unstable oscillations."
+        },
+        {
+          "id": "q-ml-7",
+          "question": "Which algorithm is specifically designed to maximize the margin between separating hyperplanes of different classes?",
+          "options": [
+            "Naive Bayes",
+            "Support Vector Machine (SVM)",
+            "k-Means",
+            "Apriori"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Classification",
+          "explanation": "SVMs locate the optimal hyperplane that maximizes the distance to the nearest training samples (support vectors)."
+        },
+        {
+          "id": "q-ml-8",
+          "question": "What is the main objective of Principal Component Analysis (PCA)?",
+          "options": [
+            "Predict discrete class labels using Bayes theorem",
+            "Project data onto orthogonal axes capturing maximum variance to reduce dimensionality",
+            "Assign cluster centroids by minimizing Euclidean distance",
+            "Generate synthetic labeled text examples"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Dimensionality Reduction",
+          "explanation": "PCA computes eigenvectors of the covariance matrix and keeps the top components explaining the largest share of variance."
+        },
+        {
+          "id": "q-ml-9",
+          "question": "Why is feature scaling (standardization or normalization) particularly important for k-NN and gradient-based models?",
+          "options": [
+            "It prevents distance and gradient updates from being dominated by features with larger numeric ranges",
+            "It converts categorical text directly into SQL tables",
+            "It guarantees 100% test accuracy on all datasets",
+            "It eliminates missing values automatically"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Easy",
+          "subtopic": "Preprocessing",
+          "explanation": "Without scaling, a feature measured in thousands overwhelms a feature measured between 0 and 1 in Euclidean distance and gradient contours."
+        },
+        {
+          "id": "q-ml-10",
+          "question": "A model displays 98% training accuracy but only 62% validation accuracy. Which remedial action is most appropriate first?",
+          "options": [
+            "Increase model depth and remove regularization",
+            "Add regularization, gather more training data, or reduce model complexity",
+            "Train for ten times more epochs on the same small set",
+            "Switch off cross-validation"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Hard",
+          "subtopic": "Bias-Variance",
+          "explanation": "A large train-validation gap signals high variance (overfitting). Stronger regularization, pruning complexity, or more data helps restore generalization."
+        }
+      ]
+    },
+    {
+      "id": "ex-dsa-201",
+      "title": "Data Structures & Algorithms",
+      "topic": "Data Structures & Algorithms",
+      "description": "Asymptotic complexity, trees, heaps, graph traversals, and dynamic programming essentials.",
+      "difficulty": "Intermediate",
+      "durationMinutes": 12,
+      "passingScore": 60,
+      "status": "published",
+      "scheduledStart": "2026-12-28T13:27",
+      "scheduledEnd": "2027-01-08T13:27",
+      "createdBy": "u-fac-1",
+      "createdByName": "Dr. Priya Nair",
+      "sourceMaterials": [
+        "mat-dsa-1"
+      ],
+      "aiQualityScore": 94,
+      "createdAt": "2026-12-24T13:27:12.419Z",
+      "questions": [
+        {
+          "id": "q-dsa-1",
+          "question": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Searching",
+          "explanation": "Each comparison halves the remaining search space, resulting in at most log2(n) steps."
+        },
+        {
+          "id": "q-dsa-2",
+          "question": "Which data structure follows the First-In, First-Out (FIFO) principle and is used by Breadth-First Search (BFS)?",
+          "options": [
+            "Stack",
+            "Queue",
+            "Min-Heap",
+            "Binary Search Tree"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Graphs & Traversals",
+          "explanation": "A queue ensures vertices are explored level by level in the order they were discovered."
+        },
+        {
+          "id": "q-dsa-3",
+          "question": "Which sorting algorithm guarantees O(n log n) time complexity in the worst case and is stable?",
+          "options": [
+            "Quick Sort",
+            "Selection Sort",
+            "Merge Sort",
+            "Bubble Sort"
+          ],
+          "correctIndex": 2,
+          "difficulty": "Medium",
+          "subtopic": "Sorting",
+          "explanation": "Merge Sort always splits arrays evenly and preserves the relative order of equal keys."
+        },
+        {
+          "id": "q-dsa-4",
+          "question": "Which traversal of a Binary Search Tree (BST) always produces its node values in non-decreasing sorted order?",
+          "options": [
+            "Pre-order",
+            "In-order",
+            "Post-order",
+            "Level-order"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "Trees",
+          "explanation": "In-order visits Left \u2192 Root \u2192 Right, respecting the BST invariant at every subtree."
+        },
+        {
+          "id": "q-dsa-5",
+          "question": "Which two properties must a problem exhibit to be solved efficiently with Dynamic Programming?",
+          "options": [
+            "Greedy choice and random hashing",
+            "Optimal substructure and overlapping subproblems",
+            "Sorted input and constant memory",
+            "Unique keys and undirected edges"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Dynamic Programming",
+          "explanation": "DP caches results of overlapping subproblems and combines optimal sub-solutions to construct the global optimum."
+        },
+        {
+          "id": "q-dsa-6",
+          "question": "What is the time complexity to insert an element into a binary min-heap containing n elements?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n^2)"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Heaps",
+          "explanation": "Inserting appends at the bottom leaf and bubbles up along a path bounded by the heap height O(log n)."
+        }
+      ]
+    },
+    {
+      "id": "ex-dbms-301",
+      "title": "Database Management & SQL",
+      "topic": "DBMS & SQL",
+      "description": "Relational algebra, normalization forms (1NF\u2013BCNF), indexing, and ACID transaction guarantees.",
+      "difficulty": "Beginner",
+      "durationMinutes": 10,
+      "passingScore": 60,
+      "status": "scheduled",
+      "scheduledStart": "2026-12-31T13:27",
+      "scheduledEnd": "2027-01-07T13:27",
+      "createdBy": "u-fac-1",
+      "createdByName": "Dr. Priya Nair",
+      "sourceMaterials": [
+        "mat-dbms-1"
+      ],
+      "aiQualityScore": 95,
+      "createdAt": "2026-12-28T13:27:12.419Z",
+      "questions": [
+        {
+          "id": "q-db-1",
+          "question": "Which ACID property guarantees that a transaction either completes entirely or leaves the database unchanged?",
+          "options": [
+            "Atomicity",
+            "Consistency",
+            "Isolation",
+            "Durability"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Easy",
+          "subtopic": "Transactions",
+          "explanation": "Atomicity implements all-or-nothing execution with rollback on failure."
+        },
+        {
+          "id": "q-db-2",
+          "question": "Which SQL clause is used to filter aggregated groups AFTER a GROUP BY operation?",
+          "options": [
+            "WHERE",
+            "HAVING",
+            "ORDER BY",
+            "DISTINCT"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "SQL Queries",
+          "explanation": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation."
+        },
+        {
+          "id": "q-db-3",
+          "question": "A relation is in Third Normal Form (3NF) when it is in 2NF and has no what?",
+          "options": [
+            "Primary keys",
+            "Transitive dependencies of non-prime attributes on a candidate key",
+            "Foreign keys",
+            "Indexes"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Medium",
+          "subtopic": "Normalization",
+          "explanation": "3NF eliminates non-key attributes depending indirectly on the key via another non-key attribute."
+        },
+        {
+          "id": "q-db-4",
+          "question": "What primary data structure do most relational databases use for general-purpose range-searchable indexes?",
+          "options": [
+            "B+ Tree",
+            "Circular Queue",
+            "Stack",
+            "Undirected Graph"
+          ],
+          "correctIndex": 0,
+          "difficulty": "Medium",
+          "subtopic": "Indexing",
+          "explanation": "B+ Trees keep sorted keys in linked leaf nodes for fast equality and range scans."
+        },
+        {
+          "id": "q-db-5",
+          "question": "Which JOIN returns all rows from the left table and matched rows from the right table (or NULL when unmatched)?",
+          "options": [
+            "INNER JOIN",
+            "LEFT OUTER JOIN",
+            "CROSS JOIN",
+            "NATURAL JOIN"
+          ],
+          "correctIndex": 1,
+          "difficulty": "Easy",
+          "subtopic": "SQL Joins",
+          "explanation": "LEFT OUTER JOIN preserves every record from the left relation even if no matching right row exists."
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-ml-1",
+      "title": "Lecture 04 \u2014 Regularization, Bias-Variance & Evaluation.txt",
+      "topic": "Machine Learning",
+      "fileType": "txt",
+      "size": 1842,
+      "uploadedBy": "Dr. Priya Nair",
+      "uploadedAt": "2026-12-25T13:27:12.419Z",
+      "content": "Machine Learning Revision Notes \u2014 Supervised Learning & Diagnostics\n\n1. Bias-Variance Tradeoff:\nHigh bias causes underfitting (poor training and validation scores). High variance causes overfitting (high training accuracy, weak validation accuracy). Remedy overfitting with regularization (L1 Lasso / L2 Ridge), cross-validation, pruning, or collecting additional representative data.\n\n2. Regularization Techniques:\nL1 (Lasso) adds lambda * sum(|w|) to the loss function. It produces sparse coefficient vectors and acts as automatic feature selection.\nL2 (Ridge) adds lambda * sum(w^2) to the loss function. It shrinks large weights smoothly toward zero without eliminating features.\n\n3. Evaluation Metrics for Imbalanced Data:\nAccuracy is misleading when classes are skewed (e.g., 99% negative, 1% positive). Always inspect Precision, Recall, F1-score, and Precision-Recall AUC. Recall is vital when false negatives are costly (medical screening, fraud).\n\n4. Cross-Validation & Feature Scaling:\nk-Fold cross-validation rotates the validation fold across k equal partitions to stabilize generalization estimates. Standardization (z-score) and normalization prevent large-scale features from dominating Euclidean distance (k-NN) and gradient descent optimization."
+    },
+    {
+      "id": "mat-dsa-1",
+      "title": "Algorithms Cheat Sheet \u2014 Graphs, Heaps & DP.md",
+      "topic": "Data Structures & Algorithms",
+      "fileType": "md",
+      "size": 1320,
+      "uploadedBy": "Dr. Priya Nair",
+      "uploadedAt": "2026-12-23T13:27:12.419Z",
+      "content": "Core Algorithms & Complexity Summary\n\n- Searching: Binary search runs in O(log n) worst-case on sorted arrays.\n- Graph Traversal: BFS uses a Queue (FIFO) and finds shortest paths in unweighted graphs. DFS uses a Stack / recursion for cycle detection and topological sorting.\n- Sorting: Merge Sort guarantees O(n log n) worst case and stability using divide-and-conquer.\n- Trees & Heaps: In-order traversal of a BST yields sorted output. Binary heap insert and extract-min run in O(log n).\n- Dynamic Programming: Requires optimal substructure and overlapping subproblems. Choose memoization (top-down) or tabulation (bottom-up) to reduce exponential recursion to polynomial time."
+    },
+    {
+      "id": "mat-dbms-1",
+      "title": "Unit 3 \u2014 Normalization & ACID Transactions Guide.pdf",
+      "topic": "DBMS & SQL",
+      "fileType": "pdf",
+      "size": 42810,
+      "uploadedBy": "Dr. Priya Nair",
+      "uploadedAt": "2026-12-27T13:27:12.419Z",
+      "content": "Database Management Systems \u2014 Study Guide\n\nACID Properties: Atomicity (all-or-nothing), Consistency (preserves schema constraints), Isolation (concurrent transactions do not corrupt each other), Durability (committed data survives crashes).\n\nNormalization: 1NF removes repeating groups; 2NF removes partial dependencies on composite keys; 3NF removes transitive dependencies; BCNF ensures every determinant is a superkey.\n\nSQL Execution Order: FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT. Use B+ Tree indexes to accelerate range and equality queries."
+    }
+  ],
+  "attempts": [
+    {
+      "id": "att-my8qsr8q-iv2i5",
+      "examId": "ex-my8qql42-zeg86",
+      "examTitle": "Machine Learning Assessment",
+      "topic": "Machine Learning",
+      "studentId": "u-stu-1",
+      "studentName": "Aarav Sharma",
+      "answers": {
+        "0": 1,
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 0
+      },
+      "score": 8,
+      "total": 10,
+      "percent": 80,
+      "passed": true,
+      "durationSeconds": 50,
+      "weakSubtopics": [
+        "Evaluation Metrics",
+        "Ensemble Methods"
+      ],
+      "missedQuestions": [
+        {
+          "question": "In a fraud detection dataset where only 0.4% of transactions are fraudulent, which metric is LEAST reliable on its own?",
+          "yourAnswer": "Precision-Recall AUC",
+          "correctAnswer": "Overall Accuracy",
+          "subtopic": "Evaluation Metrics",
+          "explanation": "Predicting \"non-fraud\" for every transaction gives 99.6% accuracy while missing every actual fraud case."
+        },
+        {
+          "question": "Which ensemble algorithm trains trees in parallel on bootstrap samples with random feature subsets to reduce variance?",
+          "yourAnswer": "Logistic Regression",
+          "correctAnswer": "Random Forest",
+          "subtopic": "Ensemble Methods",
+          "explanation": "Random Forest combines bagging and feature randomness so individual tree errors average out."
+        }
+      ],
+      "submittedAt": "2026-12-29T13:29:10.634Z"
+    },
+    {
+      "id": "att-1",
+      "examId": "ex-ml-101",
+      "examTitle": "Machine Learning Fundamentals",
+      "topic": "Machine Learning",
+      "studentId": "u-stu-1",
+      "studentName": "Aarav Sharma",
+      "answers": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 0,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 0,
+        "9": 0
+      },
+      "score": 7,
+      "total": 10,
+      "percent": 70,
+      "passed": true,
+      "durationSeconds": 512,
+      "weakSubtopics": [
+        "Evaluation Metrics",
+        "Dimensionality Reduction",
+        "Bias-Variance"
+      ],
+      "missedQuestions": [
+        {
+          "question": "In a highly imbalanced binary classification task (such as fraud detection with 0.5% positive cases), which evaluation metric is generally LEAST informative on its own?",
+          "yourAnswer": "Precision-Recall AUC",
+          "correctAnswer": "Overall Accuracy",
+          "subtopic": "Evaluation Metrics",
+          "explanation": "A trivial model predicting only the majority class achieves 99.5% accuracy while catching zero fraud cases."
+        },
+        {
+          "question": "What is the main objective of Principal Component Analysis (PCA)?",
+          "yourAnswer": "Assign cluster centroids by minimizing Euclidean distance",
+          "correctAnswer": "Project data onto orthogonal axes capturing maximum variance to reduce dimensionality",
+          "subtopic": "Dimensionality Reduction",
+          "explanation": "PCA computes eigenvectors of the covariance matrix and keeps the top components explaining the largest share of variance."
+        },
+        {
+          "question": "A model displays 98% training accuracy but only 62% validation accuracy. Which remedial action is most appropriate first?",
+          "yourAnswer": "Increase model depth and remove regularization",
+          "correctAnswer": "Add regularization, gather more training data, or reduce model complexity",
+          "subtopic": "Bias-Variance",
+          "explanation": "A large train-validation gap signals high variance (overfitting). Stronger regularization, pruning complexity, or more data helps restore generalization."
+        }
+      ],
+      "submittedAt": "2026-12-27T14:27:12.419Z"
+    },
+    {
+      "id": "att-2",
+      "examId": "ex-ml-101",
+      "examTitle": "Machine Learning Fundamentals",
+      "topic": "Machine Learning",
+      "studentId": "u-stu-2",
+      "studentName": "Meera Patel",
+      "answers": {},
+      "score": 9,
+      "total": 10,
+      "percent": 90,
+      "passed": true,
+      "durationSeconds": 440,
+      "weakSubtopics": [
+        "Regularization"
+      ],
+      "missedQuestions": [],
+      "submittedAt": "2026-12-27T15:27:12.419Z"
+    },
+    {
+      "id": "att-3",
+      "examId": "ex-ml-101",
+      "examTitle": "Machine Learning Fundamentals",
+      "topic": "Machine Learning",
+      "studentId": "u-stu-3",
+      "studentName": "Rohan Verma",
+      "answers": {},
+      "score": 5,
+      "total": 10,
+      "percent": 50,
+      "passed": false,
+      "durationSeconds": 618,
+      "weakSubtopics": [
+        "Regularization",
+        "Bias-Variance",
+        "Optimization"
+      ],
+      "missedQuestions": [],
+      "submittedAt": "2026-12-28T09:27:12.419Z"
+    },
+    {
+      "id": "att-4",
+      "examId": "ex-ml-101",
+      "examTitle": "Machine Learning Fundamentals",
+      "topic": "Machine Learning",
+      "studentId": "u-stu-4",
+      "studentName": "Ananya Iyer",
+      "answers": {},
+      "score": 8,
+      "total": 10,
+      "percent": 80,
+      "passed": true,
+      "durationSeconds": 486,
+      "weakSubtopics": [
+        "Dimensionality Reduction"
+      ],
+      "missedQuestions": [],
+      "submittedAt": "2026-12-28T12:27:12.419Z"
+    },
+    {
+      "id": "att-5",
+      "examId": "ex-dsa-201",
+      "examTitle": "Data Structures & Algorithms",
+      "topic": "Data Structures & Algorithms",
+      "studentId": "u-stu-1",
+      "studentName": "Aarav Sharma",
+      "answers": {
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 0,
+        "5": 1
+      },
+      "score": 5,
+      "total": 6,
+      "percent": 83,
+      "passed": true,
+      "durationSeconds": 325,
+      "weakSubtopics": [
+        "Dynamic Programming"
+      ],
+      "missedQuestions": [
+        {
+          "question": "Which two properties must a problem exhibit to be solved efficiently with Dynamic Programming?",
+          "yourAnswer": "Greedy choice and random hashing",
+          "correctAnswer": "Optimal substructure and overlapping subproblems",
+          "subtopic": "Dynamic Programming",
+          "explanation": "DP caches results of overlapping subproblems and combines optimal sub-solutions to construct the global optimum."
+        }
+      ],
+      "submittedAt": "2026-12-28T19:27:12.419Z"
+    },
+    {
+      "id": "att-6",
+      "examId": "ex-dsa-201",
+      "examTitle": "Data Structures & Algorithms",
+      "topic": "Data Structures & Algorithms",
+      "studentId": "u-stu-2",
+      "studentName": "Meera Patel",
+      "answers": {},
+      "score": 6,
+      "total": 6,
+      "percent": 100,
+      "passed": true,
+      "durationSeconds": 290,
+      "weakSubtopics": [],
+      "missedQuestions": [],
+      "submittedAt": "2026-12-29T01:27:12.419Z"
+    },
+    {
+      "id": "att-7",
+      "examId": "ex-dsa-201",
+      "examTitle": "Data Structures & Algorithms",
+      "topic": "Data Structures & Algorithms",
+      "studentId": "u-stu-4",
+      "studentName": "Ananya Iyer",
+      "answers": {},
+      "score": 4,
+      "total": 6,
+      "percent": 67,
+      "passed": true,
+      "durationSeconds": 410,
+      "weakSubtopics": [
+        "Heaps",
+        "Dynamic Programming"
+      ],
+      "missedQuestions": [],
+      "submittedAt": "2026-12-29T05:27:12.419Z"
+    }
+  ],
+  "_updatedAt": 1798550950635
+}

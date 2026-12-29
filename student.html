@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — ExamForge AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23106A5B'/%3E%3Cpath d='M16 6 6 12l10 6 10-6-10-6Z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 18l10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Student workspace to take faculty-published online exams, review graded results, read study materials, and chat with a friendly AI Study Coach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Student Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Student Navigation">
+      <div class="sidebar-brand">
+        <a href="student.html" class="brand-mark">
+          <span class="brand-mark-icon" data-icon="logo"></span>
+          <span>ExamForge</span>
+        </a>
+        <span class="sidebar-role-tag">Student</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-label">Learning Hub</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item active" data-view="exams" id="nav-exams">
+              <span class="nav-item-main"><span data-icon="clipboard"></span> Give Exam</span>
+              <span class="nav-count" id="count-available-exams">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="coach" id="nav-coach">
+              <span class="nav-item-main"><span data-icon="chat"></span> AI Study Coach</span>
+            </button>
+            <button type="button" class="nav-item" data-view="results" id="nav-results">
+              <span class="nav-item-main"><span data-icon="award"></span> My Results</span>
+              <span class="nav-count" id="count-my-attempts">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="materials" id="nav-materials">
+              <span class="nav-item-main"><span data-icon="book"></span> Study Materials</span>
+              <span class="nav-count" id="count-stu-materials">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="student-avatar">AS</div>
+          <div class="user-meta">
+            <strong id="student-name">Student</strong>
+            <span id="student-dept">Program</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-signout" id="btn-signout">
+          <span data-icon="logout"></span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-title">
+            <h1 id="topbar-title">Give Exam</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="badge badge-primary" id="student-avg-pill">Avg Score: —</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- ===================== VIEW 1: GIVE EXAM ===================== -->
+        <section class="view-panel active" id="view-exams">
+          <div class="page-intro">
+            <div>
+              <h2 id="welcome-heading">Ready for your next exam?</h2>
+              <p>Exams generated and published by your faculty appear here automatically. Take them calmly at your pace within the timer window.</p>
+            </div>
+          </div>
+
+          <div class="exam-grid" id="student-exam-grid"></div>
+        </section>
+
+        <!-- ===================== VIEW 2: LIVE EXAM RUNNER ===================== -->
+        <section class="view-panel" id="view-runner">
+          <div class="runner-header-bar">
+            <div>
+              <h2 id="runner-exam-title" style="font-family:var(--font-serif);font-size:1.3rem;">Exam</h2>
+              <span id="runner-progress-label" style="font-size:0.82rem;color:var(--text-muted);">Question 1 of 10</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="runner-timer" id="runner-timer">
+                <span data-icon="clock" style="width:16px;height:16px;display:inline-flex;"></span>
+                <span id="timer-display">15:00</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-submit-exam-top">Submit Exam</button>
+            </div>
+          </div>
+
+          <div class="exam-runner">
+            <div class="runner-question-card" id="runner-question-card"></div>
+
+            <aside class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Question Navigator</h3>
+                  <p id="palette-summary">0 answered</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="palette-grid" id="palette-grid"></div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.74rem;color:var(--text-muted);margin-top:10px;">
+                  <span>● Green = Answered</span>
+                  <span>● Amber = Flagged</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm btn-block" id="btn-exit-exam" style="margin-top:14px;">Save &amp; Exit to Dashboard</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 3: EXAM RESULT REVIEW ===================== -->
+        <section class="view-panel" id="view-review">
+          <div id="review-container"></div>
+        </section>
+
+        <!-- ===================== VIEW 4: FRIENDLY AI STUDY COACH CHATBOT ===================== -->
+        <section class="view-panel" id="view-coach">
+          <div class="coach-layout">
+            <div class="chat-window">
+              <div class="chat-header">
+                <div class="coach-identity">
+                  <div class="coach-avatar" data-icon="sparkles"></div>
+                  <div>
+                    <h3 style="font-size:0.98rem;">Sage · AI Study Coach</h3>
+                    <span style="font-size:0.77rem;color:var(--text-muted);">Friendly tutor aware of your exam scores &amp; weak topics</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-chat">New Chat</button>
+              </div>
+
+              <div class="chat-messages" id="chat-messages"></div>
+
+              <div class="chat-suggestions" id="chat-suggestions">
+                <button type="button" class="preset-chip" data-ask="How can I improve my exam performance?">How can I improve my score?</button>
+                <button type="button" class="preset-chip" data-ask="Make me a 5-day study plan for my weak topics">Make a 5-day study plan</button>
+                <button type="button" class="preset-chip" data-ask="Explain overfitting vs underfitting simply">Explain overfitting</button>
+                <button type="button" class="preset-chip" data-ask="What study materials should I read?">Recommended notes</button>
+                <button type="button" class="preset-chip" data-ask="Share smart MCQ exam-day tips">Exam-day MCQ tips</button>
+              </div>
+
+              <form class="chat-input-bar" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask Sage how to improve your score, explain a concept, or plan your prep…" autocomplete="off" />
+                <button type="submit" class="btn btn-primary" id="chat-send-btn">
+                  <span data-icon="send"></span> Send
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Student Diagnostic Sidebar -->
+            <aside style="display:flex;flex-direction:column;gap:16px;">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Your Learning Snapshot</h3>
+                    <p>Synced with your completed exams</p>
+                  </div>
+                </div>
+                <div class="card-body" id="coach-snapshot"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>How Sage Helps</h3>
+                  </div>
+                </div>
+                <div class="card-body" style="font-size:0.84rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:9px;">
+                  <div>• Spots subtopics where you lost points</div>
+                  <div>• Breaks down tricky concepts in plain English</div>
+                  <div>• Recommends exact faculty notes to revise</div>
+                  <div>• Builds bite-sized daily prep plans</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 5: MY RESULTS ===================== -->
+        <section class="view-panel" id="view-results">
+          <div class="page-intro">
+            <div>
+              <h2>My Results</h2>
+              <p>Review every completed attempt, track your accuracy growth, and revisit missed questions with explanations.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="stu-kpis"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Completed Exam History</h3>
+                <p>Click Review to inspect answer explanations or ask Sage for feedback</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Exam</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Time Taken</th>
+                    <th>Date</th>
+                    <th style="text-align:right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="stu-results-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 6: STUDY MATERIALS ===================== -->
+        <section class="view-panel" id="view-materials">
+          <div class="page-intro">
+            <div>
+              <h2>Study Materials</h2>
+              <p>Read and download lecture notes, cheat sheets, and reference files uploaded by your faculty.</p>
+            </div>
+          </div>
+          <div class="materials-grid" id="stu-materials-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Quick Access to AI Study Coach -->
+  <button type="button" class="fab-coach" id="fab-coach" aria-label="Chat with AI Study Coach">
+    <span data-icon="chat"></span> Ask AI Coach
+  </button>
+
+  <div id="modal-root"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/agentic-ai.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

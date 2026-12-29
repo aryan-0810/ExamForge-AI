@@ -1,0 +1,99 @@
+/* ==========================================================================
+   ExamForge AI — Design System Tokens
+   Warm Academic Editorial Studio Palette
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces (Warm paper & crisp card layering) */
+  --bg-canvas: hsl(43, 22%, 96.5%);       /* #F7F5F0 */
+  --bg-canvas-alt: hsl(42, 18%, 93.5%);   /* #F0ECE4 */
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: hsl(42, 20%, 98%);
+  --bg-surface-muted: hsl(42, 16%, 95%);
+
+  /* Sidebar (Deep warm slate charcoal — scholarly & focused) */
+  --bg-sidebar: hsl(210, 12%, 11%);       /* #191C1F */
+  --bg-sidebar-hover: hsl(210, 10%, 16%);
+  --bg-sidebar-active: hsl(171, 40%, 18%);
+  --border-sidebar: hsla(40, 15%, 90%, 0.08);
+  --text-sidebar: hsl(42, 18%, 92%);
+  --text-sidebar-muted: hsl(210, 8%, 62%);
+
+  /* Typography Ink */
+  --text-primary: hsl(210, 14%, 11%);     /* #181C20 */
+  --text-secondary: hsl(210, 8%, 36%);    /* #545B62 */
+  --text-muted: hsl(210, 7%, 52%);        /* #7C838A */
+  --text-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-subtle: hsl(40, 14%, 90%);     /* #E9E5DC */
+  --border-default: hsl(40, 12%, 84%);    /* #DAD5C9 */
+  --border-strong: hsl(210, 8%, 70%);
+
+  /* Brand Primary — Deep Forest Teal / Academic Emerald */
+  --primary: hsl(171, 74%, 24%);          /* #106A5B */
+  --primary-hover: hsl(171, 78%, 19%);    /* #0B5549 */
+  --primary-active: hsl(171, 80%, 15%);
+  --primary-soft: hsl(168, 36%, 93%);     /* #E6F2F0 */
+  --primary-soft-border: hsl(168, 32%, 81%);
+  --primary-ink: hsl(171, 74%, 19%);
+
+  /* Secondary — Warm Amber Ochre */
+  --amber: hsl(34, 72%, 44%);             /* #C27B1F */
+  --amber-soft: hsl(38, 72%, 94%);        /* #FBF3E4 */
+  --amber-border: hsl(36, 56%, 80%);
+  --amber-ink: hsl(32, 78%, 30%);
+
+  /* Semantic Status */
+  --success: hsl(156, 58%, 30%);          /* #207A55 */
+  --success-soft: hsl(152, 42%, 93%);
+  --success-border: hsl(152, 34%, 78%);
+
+  --danger: hsl(6, 62%, 45%);             /* #B93B2B */
+  --danger-soft: hsl(6, 68%, 95%);
+  --danger-border: hsl(6, 52%, 83%);
+
+  --info: hsl(204, 58%, 34%);             /* #246089 */
+  --info-soft: hsl(204, 54%, 94%);
+  --info-border: hsl(204, 42%, 82%);
+
+  /* Elevation & Depth */
+  --shadow-xs: 0 1px 2px rgba(24, 28, 32, 0.04);
+  --shadow-sm: 0 1px 3px rgba(24, 28, 32, 0.05), 0 1px 2px rgba(24, 28, 32, 0.03);
+  --shadow-md: 0 6px 18px -4px rgba(24, 28, 32, 0.08), 0 2px 6px -1px rgba(24, 28, 32, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(24, 28, 32, 0.14), 0 4px 12px -2px rgba(24, 28, 32, 0.06);
+
+  /* Radii */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms var(--ease-out);
+  --t-base: 220ms var(--ease-out);
+  --t-slow: 360ms var(--ease-out);
+}
