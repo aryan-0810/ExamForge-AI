@@ -170,7 +170,7 @@ class ExamForgeHandler(SimpleHTTPRequestHandler):
 
 def main():
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), ExamForgeHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), ExamForgeHandler)
     print(f"\n  ExamForge AI running at http://localhost:{port}")
     print(f"  Data stored in: {DB_FILE}")
     print(f"  Uploads saved in: {UPLOADS_DIR}")
